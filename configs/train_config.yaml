@@ -1,0 +1,47 @@
+# Training configuration for HRM
+
+# Model configuration
+model:
+  hidden_dim: 512
+  num_high_layers: 2
+  num_low_layers: 2
+  dropout: 0.1
+
+# Training configuration
+training:
+  batch_size: 32
+  num_epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  num_workers: 4
+  save_every: 10
+  save_best: true
+
+# Evaluation configuration
+evaluation:
+  batch_size: 32
+  num_workers: 4
+
+# Task-specific configurations
+tasks:
+  sudoku:
+    num_samples: 1000
+    difficulty: medium  # easy, medium, hard
+    grid_size: 9
+  
+  pathfinding:
+    num_samples: 1000
+    grid_size: 20
+    complexity: 0.75
+    density: 0.75
+  
+  arc:
+    num_samples: 1000
+    max_size: 30
+    use_synthetic: true  # Set to false if you have ARC dataset
+    data_dir: null  # Path to ARC dataset directory
+
+# Directories
+log_dir: logs
+checkpoint_dir: checkpoints
+

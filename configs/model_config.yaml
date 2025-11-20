@@ -1,0 +1,14 @@
+# Model architecture configuration for HRM
+
+model:
+  input_dim: 3  # [row, col, value]
+  hidden_dim: 512
+  output_dim: 3  # [row, col, value]
+  num_high_layers: 2
+  num_low_layers: 2
+  dropout: 0.1
+  task_type: sequence  # classification, regression, sequence
+
+# Target parameter count: ~27M
+# Adjust hidden_dim and num_layers to achieve target
+
